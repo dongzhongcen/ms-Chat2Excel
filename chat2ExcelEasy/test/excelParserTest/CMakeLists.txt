@@ -1,0 +1,3 @@
+add_executable(excel_parser_test excelParserTest.cc)
+target_link_libraries(excel_parser_test PRIVATE excel_parser OpenXLSX::OpenXLSX)
+add_test(NAME excel_parser_test COMMAND excel_parser_test)

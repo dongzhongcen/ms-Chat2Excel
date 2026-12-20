@@ -1,0 +1,59 @@
+# CMake最低版本要求
+cmake_minimum_required(VERSION 3.10)
+# 项目名称
+project(UserService)
+# C++标准
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# 设置编译类型为Release，开启优化和最小化
+set(CMAKE_BUILD_TYPE Debug)
+# 包含目录
+set(PROTO_CODE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../proto/protoCode)
+include_directories(${PROTO_CODE_DIR})
+# 可执行文件
+add_executable(${PROJECT_NAME}
+    main.cc
+    userServer.cc
+    userServerBuilder.cc
+    userServiceImpl.cc
+    userBusiness.cc
+    sessionManager.cc
+    ../proto/protoCode/userService.pb.cc
+    ../proto/protoCode/notifyService.pb.cc
+    ../proto/protoCode/excelParseService.pb.cc
+    ../proto/protoCode/dbService.pb.cc
+    ../data/userData.cc
+    ../data/sessionData.cc
+    ../data/verifyCodeData.cc
+    ../data/odb/sessionEntity-odb.cxx
+    ../data/odb/userEntity-odb.cxx
+    ../common/utils.cc
+    ../common/errorHandler.cc
+)
+
+# 找到brpc库
+find_library(BRPC_LIB NAMES brpc)
+
+# 添加链接库
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    bite_scaffold    # 微服务脚手架库（服务发现、RPC通信等基础组件）
+    protobuf        # Protocol Buffers序列化库（RPC接口定义）
+    jsoncpp         # JSON序列化/反序列化库
+    redis++         # Redis C++客户端库
+    hiredis         # Redis底层C库
+    spdlog          # 高性能日志库
+    ${BRPC_LIB}     # brpc RPC框架（百度开源）
+    gflags          # Google命令行参数解析库
+    leveldb         # LevelDB嵌入式KV数据库（brpc依赖）
+    fmt             # 格式化库
+    odb-mysql       # ODB ORM库（MySQL数据库支持）
+    odb             # ODB ORM核心库
+    mysqlclient     # MySQL客户端库
+    etcd-cpp-api    # etcd C++客户端库（服务注册与发现）
+    cpprest         # C++ REST SDK（HTTP客户端/服务端）
+    ssl             # OpenSSL安全套接字层库
+    crypto          # OpenSSL加密算法库
+    crypt           # POSIX加密库（crypt_r函数）
+    pthread         # POSIX线程库
+    dl              # 动态加载库
+)

@@ -1,0 +1,48 @@
+# cmake的最低版本要求
+cmake_minimum_required(VERSION 3.10)
+# 项目名称
+project(ExcelParserService)
+# 设置C++标准为C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# 设置构建类型为Debug
+set(CMAKE_BUILD_TYPE Debug)
+# 设置proto代码目录
+set(PROTO_CODE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../proto/protoCode)
+include_directories(${PROTO_CODE_DIR})
+# 添加可执行文件
+add_executable(${PROJECT_NAME}
+    main.cc
+    excelParserServer.cc
+    excelParserServiceImpl.cc
+    excelParserBusiness.cc
+    excelParser.cc
+    ../proto/protoCode/excelParseService.pb.cc
+    ../common/errorHandler.cc
+)
+# 查找brpc库
+find_library(BRPC_LIB NAMES brpc)
+# 查找OpenXLSX库（必需）
+# OpenXLSX是一个用于读写Excel文件的C++库
+find_package(OpenXLSX REQUIRED)
+
+# 添加链接库
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    bite_scaffold
+    protobuf
+    jsoncpp
+    spdlog
+    ${BRPC_LIB}
+    gflags
+    leveldb
+    fmt
+    etcd-cpp-api
+    cpprest
+    ssl
+    crypto
+    pthread
+    dl
+    OpenXLSX::OpenXLSX
+    fdfsclient
+    fastcommon
+)

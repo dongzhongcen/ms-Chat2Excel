@@ -1,0 +1,66 @@
+# 设置CMake的最小版本
+cmake_minimum_required(VERSION 3.10)
+# 设置项目名称
+project(dbService)
+# 设置C++标准为C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# 设置构建类型为Debug
+set(CMAKE_BUILD_TYPE Debug)
+# 设置输出目录
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/build)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/build)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/build)
+# 设置项目根目录
+set(PROJECT_ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../..)
+set(DB_DRIVER_DIR ${CMAKE_CURRENT_LIST_DIR}/dbDriver)
+set(PROTO_CODE_DIR ${CMAKE_CURRENT_LIST_DIR}/../proto/protoCode)
+set(COMMON_DIR ${CMAKE_CURRENT_LIST_DIR}/../common)
+# 添加包含目录
+include_directories(
+    ${DB_DRIVER_DIR}
+    ${PROTO_CODE_DIR}
+    ${COMMON_DIR}
+    ${GTEST_INCLUDE_DIRS}
+    ${JSONCPP_INCLUDE_DIRS}
+    ${SPDLOG_INCLUDE_DIRS}
+    ${PROJECT_ROOT_DIR}/libSource/cpp-microservice-scaffold/source
+)
+# 添加可执行文件
+add_executable(dbService
+    main.cc
+    dbServer.cc
+    dbServiceImpl.cc
+    dbBusiness.cc
+    dbConnMgr.cc
+    ${DB_DRIVER_DIR}/databaseFactory.cc
+    ${DB_DRIVER_DIR}/databaseSchema.cc
+    ${DB_DRIVER_DIR}/mysqlDatabase.cc
+    ${DB_DRIVER_DIR}/sqliteDatabase.cc
+    ${PROTO_CODE_DIR}/dbService.pb.cc
+    ${PROTO_CODE_DIR}/excelParseService.pb.cc
+    ${PROTO_CODE_DIR}/fileService.pb.cc
+    ${COMMON_DIR}/errorHandler.cc
+    ${COMMON_DIR}/utils.cc
+    ${COMMON_DIR}/sqlValidator.cc
+)
+# 添加链接库依赖
+target_link_libraries(dbService
+    mysqlclient        # MySQL 客户端库
+    sqlite3            # SQLite3 库库
+    brpc               # BRPC 库库
+    bite_scaffold      # C++脚手架
+    protobuf           # Protocol Buffers 库库
+    jsoncpp            # JSON 库库
+    gflags             # gflags 库库
+    spdlog             # spdlog 库库
+    pthread            # pthread 库库
+    fmt                # fmt 库库
+    ssl                # OpenSSL 库库
+    crypto             # OpenSSL 库库
+    etcd-cpp-api       # etcd-cpp-api 库库
+    fdfsclient         # FastDFS 客户端库
+    fastcommon         # FastDFS 公共库
+    cpprest            # cpprest 库库
+    leveldb            # Leveldb 库库
+)

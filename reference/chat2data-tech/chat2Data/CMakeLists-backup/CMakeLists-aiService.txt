@@ -1,0 +1,68 @@
+# 设置CMake的最小版本
+cmake_minimum_required(VERSION 3.10)
+# 设置项目名称
+project(AIService)
+# 设置C++标准为C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# 设置构建类型为Debug
+set(CMAKE_BUILD_TYPE Debug)
+
+# 设置proto工具编译生成的rpc服务的C++代码目录
+set(PROTO_CODE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../proto/protoCode)
+# 设置odb映射类编译完成之后的代码目录
+set(DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../data)
+# 添加proto和odb对应的头文件
+include_directories(${PROTO_CODE_DIR})
+include_directories(${DATA_DIR})
+
+# 添加可执行文件
+add_executable(${PROJECT_NAME}
+    main.cc
+    aiServer.cc
+    aiServiceImpl.cc
+    aiBusiness.cc
+    chatSessionMgr.cc
+    promptTemplate.cc
+    aimessageHandler.cc
+    ../proto/protoCode/aiService.pb.cc
+    ../proto/protoCode/dbService.pb.cc
+    ../proto/protoCode/fileService.pb.cc
+    ../proto/protoCode/notifyService.pb.cc
+    ../proto/protoCode/userService.pb.cc
+    ../proto/protoCode/excelParseService.pb.cc
+    ../data/chatSessionData.cc
+    ../data/odb/chatSessionEntity-odb.cxx
+    ../common/errorHandler.cc
+    ../common/utils.cc
+    ../common/sqlValidator.cc
+    ${CHAT_SDK_SOURCES}
+)
+
+# 查找brpc库
+find_library(BRPC_LIB NAMES brpc)
+# 添加链接库
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    bite_scaffold
+    ai_chat_sdk
+    protobuf
+    jsoncpp
+    redis++
+    hiredis
+    spdlog
+    ${BRPC_LIB}
+    gflags
+    leveldb
+    fmt
+    odb-mysql
+    odb
+    mysqlclient
+    etcd-cpp-api
+    cpprest
+    ssl
+    crypto
+    pthread
+    dl
+    curl
+    sqlite3
+)

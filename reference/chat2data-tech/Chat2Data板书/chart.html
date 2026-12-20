@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>图表介绍图鉴 | 数据可视化选择指南</title>
+    <!-- 引用字体，提升可读性 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- 图标库 (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 轻量图表库：Chart.js 用于绘制真实示意图表 (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-top: 0.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 分类区块 */
+        .category {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.02);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .category-header {
+            padding: 1.2rem 2rem;
+            border-bottom: 2px solid #eef2ff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .category-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+        .category-tag {
+            background: #e0e7ff;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        /* 卡片样式 */
+        .chart-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #e9eef3;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .chart-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            padding: 1rem 1.5rem 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .card-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge {
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: #334155;
+        }
+        .chart-canvas-container {
+            padding: 1rem 1rem 0.5rem 1rem;
+            height: 200px;
+            position: relative;
+            margin: 0.5rem 0;
+        }
+        canvas {
+            max-height: 180px;
+            width: 100%;
+        }
+        .card-desc {
+            padding: 0rem 1.5rem 1rem 1.5rem;
+            font-size: 0.9rem;
+            color: #334155;
+            line-height: 1.45;
+            border-top: 1px solid #f0f2f5;
+            margin-top: 0.5rem;
+        }
+        .use-case {
+            padding: 0.75rem 1.5rem 1.2rem 1.5rem;
+            font-size: 0.8rem;
+            color: #2c3e66;
+            background: #fafcff;
+            border-top: 1px solid #edf2f7;
+        }
+        .use-case i {
+            margin-right: 6px;
+            color: #3b82f6;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .charts-grid {
+                padding: 1.2rem;
+                gap: 1rem;
+            }
+            .category-header {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-chart-line" style="margin-right: 8px;"></i> 图表选择图鉴</h1>
+        <p>根据分析目的选择最合适的图表：趋势·比较·比例·分布·多维度·单一指标</p>
+    </div>
+
+    <!-- 趋势分析 -->
+    <div class="category">
+        <div class="category-header">
+            <h2><i class="fas fa-chart-line"></i> 趋势分析</h2>
+            <span class="category-tag">随时间/顺序变化</span>
+        </div>
+        <div class="charts-grid">
+            <!-- LineChart 折线图 -->
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>LineChart <span style="font-size:0.8rem;">折线图</span></h3>
+                    <span class="badge">趋势·波动</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="lineChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    用点与线连接数据，清晰展示上升、下降、周期性等趋势。适合连续数据（时间序列）。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-simple"></i> 典型用例：每月销售额、气温变化、网站访问量趋势。
+                </div>
+            </div>
+            <!-- AreaChart 面积图 -->
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>AreaChart <span style="font-size:0.8rem;">面积图</span></h3>
+                    <span class="badge">累积趋势</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="areaChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    折线图下方填充颜色，强调总量变化或不同部分的累积贡献，展现“部分到整体”的动态。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-area"></i> 典型用例：各产品线累计收入、资源占用总量演变。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 比较分析 -->
+    <div class="category">
+        <div class="category-header">
+            <h2><i class="fas fa-chart-simple"></i> 比较分析</h2>
+            <span class="category-tag">类别对比·排名</span>
+        </div>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>BarChart <span style="font-size:0.8rem;">条形图</span></h3>
+                    <span class="badge">横向对比</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="barChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    横向条形，适合类别名称较长或项目较多时的对比，易于阅读排名顺序。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-ranking-star"></i> 典型用例：省份GDP排名、调查选项偏好对比。
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>ColumnChart <span style="font-size:0.8rem;">柱状图</span></h3>
+                    <span class="badge">纵向对比</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="columnChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    经典垂直柱状，常用于对比不同类别数值，尤其适合时间点上的多组比较。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-column"></i> 典型用例：各季度利润、不同产品销量对比。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 比例分析 -->
+    <div class="category">
+        <div class="category-header">
+            <h2><i class="fas fa-chart-pie"></i> 比例分析</h2>
+            <span class="category-tag">部分占整体</span>
+        </div>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>PieChart <span style="font-size:0.8rem;">饼图</span></h3>
+                    <span class="badge">占比展示</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="pieChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    圆形切割扇形，直观呈现各部分占比（总和100%），适合不超过6个分类。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-percent"></i> 典型用例：市场份额、预算分配、性别比例。
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>DonutChart <span style="font-size:0.8rem;">环形图</span></h3>
+                    <span class="badge">中心聚焦</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="donutChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    饼图升级版，中心区域可显示总计或关键信息，视觉更简洁，对比更柔和。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-simple"></i> 典型用例：渠道来源占比、支出结构+中心总额。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分布分析 + 多维度 + 单一指标 -->
+    <div class="category">
+        <div class="category-header">
+            <h2><i class="fas fa-chart-scatter"></i> 分布 & 多维 & 指标</h2>
+            <span class="category-tag">关联·详情·核心数值</span>
+        </div>
+        <div class="charts-grid">
+            <!-- Scatter 散点图 -->
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>ScatterChart <span style="font-size:0.8rem;">散点图</span></h3>
+                    <span class="badge">分布/相关性</span>
+                </div>
+                <div class="chart-canvas-container">
+                    <canvas id="scatterChartDemo" width="400" height="160" style="width:100%; height:160px;"></canvas>
+                </div>
+                <div class="card-desc">
+                    用点的位置表示两个变量之间的关系，发现聚类、离群值或正负相关。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-line"></i> 典型用例：广告费 vs 销售额、身高 vs 体重。
+                </div>
+            </div>
+            <!-- Table 示意 (用表格展示多维度) -->
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>Table <span style="font-size:0.8rem;">表格</span></h3>
+                    <span class="badge">多维度详细数据</span>
+                </div>
+                <div class="chart-canvas-container" style="height: auto; min-height: 140px; padding: 0.5rem 1rem;">
+                    <table style="width:100%; border-collapse: collapse; font-size: 0.75rem; background: #f9fafb; border-radius: 16px;">
+                        <thead><tr style="background:#eef2ff;"><th>产品</th><th>销量</th><th>增长率</th><th>占比</th></tr></thead>
+                        <tbody>
+                            <tr><td>笔记本</td><td>1240</td><td>+12%</td><td>34%</td></tr>
+                            <tr><td>手机</td><td>2100</td><td>+8%</td><td>46%</td></tr>
+                            <tr><td>平板</td><td>860</td><td>+20%</td><td>20%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-desc">
+                    行列精确展现明细数据，支持排序、筛选，适合查看原始或交叉维度数据。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-table"></i> 典型用例：订单明细、成绩单、财务多维报表。
+                </div>
+            </div>
+            <!-- NumberDisplay 数值展示 -->
+            <div class="chart-card">
+                <div class="card-header">
+                    <h3>NumberDisplay <span style="font-size:0.8rem;">数值卡片</span></h3>
+                    <span class="badge">单一关键指标</span>
+                </div>
+                <div class="chart-canvas-container" style="display: flex; align-items: center; justify-content: center; gap: 12px; flex-direction: column;">
+                    <div style="font-size: 2.8rem; font-weight: 800; color: #1e3c72;">98.6<span style="font-size:1.2rem;">%</span></div>
+                    <div style="display: flex; gap: 20px;">
+                        <span><i class="fas fa-arrow-up" style="color: #16a34a;"></i> +5.2%</span>
+                        <span style="font-size:0.8rem;">vs 上月</span>
+                    </div>
+                    <div style="font-weight: 500; color: #2c3e66;">系统可用性指标</div>
+                </div>
+                <div class="card-desc">
+                    仅突出一个核心数字，配以变化率或辅助描述，最直接展示KPI。
+                </div>
+                <div class="use-case">
+                    <i class="fas fa-chart-simple"></i> 典型用例：日活跃用户、总销售额、完成率。
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-lightbulb"></i> 选择指南：趋势用折线/面积 · 比较用条形/柱状 · 比例用饼/环形 · 分布散点图 · 明细看表格 · 核心指标数值展示
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // 1. 折线图
+        const ctxLine = document.getElementById('lineChartDemo').getContext('2d');
+        new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                datasets: [{ label: '销售额 (万)', data: [12, 19, 15, 27, 24, 30], borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.05)', tension: 0.2, fill: false, pointBackgroundColor: '#3b82f6' }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top', labels: { boxWidth:10, font:{size:10} } } } }
+        });
+        // 2. 面积图 (填充)
+        const ctxArea = document.getElementById('areaChartDemo').getContext('2d');
+        new Chart(ctxArea, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{ label: '累计用户', data: [50, 80, 110, 150], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.3)', fill: true, tension: 0.3 }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+        });
+        // 3. 条形图 BarChart (横向)
+        const ctxBar = document.getElementById('barChartDemo').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['广东', '江苏', '山东', '浙江'],
+                datasets: [{ label: 'GDP (万亿)', data: [13.5, 12.8, 9.2, 8.6], backgroundColor: '#f97316', borderRadius: 6 }]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+        });
+        // 4. 柱状图 ColumnChart (默认纵向)
+        const ctxColumn = document.getElementById('columnChartDemo').getContext('2d');
+        new Chart(ctxColumn, {
+            type: 'bar',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{ label: '利润(万元)', data: [45, 52, 48, 63], backgroundColor: '#8b5cf6', borderRadius: 6 }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+        });
+        // 5. 饼图
+        const ctxPie = document.getElementById('pieChartDemo').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: ['产品A', '产品B', '产品C'],
+                datasets: [{ data: [55, 30, 15], backgroundColor: ['#ef4444', '#3b82f6', '#eab308'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'right', labels: { boxWidth:10, font:{size:10} } } } }
+        });
+        // 6. 环形图 Donut
+        const ctxDonut = document.getElementById('donutChartDemo').getContext('2d');
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: ['线上', '线下', '其他'],
+                datasets: [{ data: [68, 24, 8], backgroundColor: ['#06b6d4', '#f59e0b', '#9ca3af'], cutout: '55%' }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'right' } } }
+        });
+        // 7. 散点图 Scatter
+        const ctxScatter = document.getElementById('scatterChartDemo').getContext('2d');
+        new Chart(ctxScatter, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: '样本分布',
+                    data: [{x: 20, y: 220},{x: 35, y: 280},{x: 45, y: 310},{x: 55, y: 360},{x: 70, y: 410},{x: 25, y: 240}],
+                    backgroundColor: '#6366f1',
+                    pointRadius: 6
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: true, scales: { x: { title: { display: true, text: '广告支出(万)' }, beginAtZero: true }, y: { title: { display: true, text: '销售额(万)' } } }, plugins: { legend: { position: 'top' } } }
+        });
+    })();
+</script>
+</body>
+</html>

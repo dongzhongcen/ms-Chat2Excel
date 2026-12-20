@@ -1,0 +1,51 @@
+# cmake的最小版本
+cmake_minimum_required(VERSION 3.10)
+
+# 设置项目名称
+project(NotifyService)
+
+# 设置C++标准为C++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 设置构建类型为Debug模式
+set(CMAKE_BUILD_TYPE Debug)
+
+# 设置proto生成的代码目录
+set(PROTO_CODE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../proto/protoCode)
+include_directories(${PROTO_CODE_DIR})
+
+# 添加要编译的可执行文件
+add_executable(${PROJECT_NAME}
+    main.cc
+    notifyServer.cc
+    notifyServiceImpl.cc
+    notifyBusiness.cc
+    emailWorker.cc
+    emailSender.cc
+    verifyCodeEmailSender.cc
+    normalEmailSender.cc
+    ../proto/protoCode/notifyService.pb.cc
+    ../common/errorHandler.cc
+)
+
+# 查找brpc库
+find_library(BRPC_LIB NAMES brpc)
+# 添加链接库
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    bite_scaffold
+    protobuf
+    jsoncpp
+    spdlog
+    ${BRPC_LIB}
+    gflags
+    leveldb
+    fmt
+    etcd-cpp-api
+    cpprest
+    ssl
+    crypto
+    pthread
+    dl
+    curl
+)

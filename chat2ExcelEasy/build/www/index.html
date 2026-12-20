@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat2ExcelEasy</title>
+<style>body{margin:0;background:#262a23}</style>
+</head>
+<body>
+<div id="easy-crt" lang="zh-CN">
+<div class="monitor"><main class="screen" aria-label="Chat2ExcelEasy 桌面">
+<div class="desktop">
+<canvas class="wallpaper" width="480" height="288" aria-hidden="true"></canvas>
+<button class="launch" type="button"><b class="book">X</b>Chat2ExcelEasy</button>
+<section class="browser" aria-label="表格浏览器">
+<header><span class="globe" aria-hidden="true"></span>Chat2ExcelEasy · 表格浏览器
+<div class="tools"><button aria-label="最小化" data-action="hide">−</button><button aria-label="最大化" aria-pressed="false" data-action="size">□</button><button aria-label="关闭" data-action="close">×</button></div></header>
+<nav aria-label="浏览器工具栏"><button data-action="home" title="恢复示例" aria-label="恢复示例">⌂</button><span>地址</span><div class="url">local://chat2excel.easy/workbook</div><button data-action="pick">打开 Excel…</button></nav>
+<div class="page" tabindex="0" aria-label="工作簿与回答">
+<div class="heading"><b class="book" aria-hidden="true">X</b><div><h1>Chat2ExcelEasy</h1><div class="filename" title="海岸书店 · 季度销售.xlsx">海岸书店 · 季度销售.xlsx</div></div></div>
+<input type="file" accept=".xlsx" hidden>
+<div class="notice" role="status" hidden></div>
+<div class="response"><strong>✦ 分析助手</strong><div role="status" class="answer" tabindex="0" aria-label="模型回答"></div></div>
+</div>
+<form class="composer"><textarea rows="2" aria-label="向表格提问" placeholder="输入关于表格的问题…">哪个月的销售额最高？</textarea><button class="send">发送 ↵</button></form>
+<footer><span class="status" role="status">就绪</span><span class="mode">示例问答</span></footer>
+</section></div>
+<div class="bar"><button data-action="open"><i aria-hidden="true"></i> Chat2ExcelEasy</button><time></time></div>
+<canvas class="raster" aria-hidden="true"></canvas><canvas class="sweep" aria-hidden="true"></canvas>
+</main></div></div>
+<style>
+#easy-crt {font:14px/1.45 "Microsoft YaHei",sans-serif;color:#1c3636;container-type:inline-size}
+#easy-crt * { box-sizing:border-box; }
+#easy-crt [hidden] { display:none !important; }
+#easy-crt button { font:inherit; color:inherit; }
+#easy-crt button:focus-visible { outline:2px solid #ffe399; outline-offset:3px; }
+#easy-crt .monitor {
+  --bezel:clamp(10px,2.2vmin,32px);
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh;
+  padding:var(--bezel) var(--bezel) calc(var(--bezel) + 14px);
+  border:1px solid #797b68;border-radius:clamp(13px,2.8vmin,36px);
+  background:linear-gradient(145deg,#e0dfc8,#aaa98e 68%,#c7c9b1);
+  box-shadow:inset 2px 2px 3px #fbf7dbb0,inset -3px -4px 5px #535748a6;
+}
+#easy-crt .monitor::after {
+  content:"";position:absolute;right:calc(var(--bezel) + 5px);bottom:calc((var(--bezel) + 7px) / 2);
+  width:7px;height:7px;border-radius:50%;background:#80df83;
+  box-shadow:0 0 0 1px #596a44,0 0 6px #56c86480,inset 1px 1px #ddf9a3;
+}
+#easy-crt .screen {
+  position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;
+  border:clamp(3px,.7vmin,10px) inset #58604e;
+  border-radius:clamp(14px,4vw,62px) / clamp(14px,5vh,50px);
+  overflow:hidden;background:#173e40;
+}
+#easy-crt .screen::after, #easy-crt .raster, #easy-crt .sweep {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5;
+}
+#easy-crt .screen::after {
+  content:""; border-radius:inherit; z-index:6;
+  background:radial-gradient(ellipse at 26% -30%,#dfffee24,transparent 54%),
+    radial-gradient(ellipse at center,transparent 59%,#041a2240 85%,#081c23a8 100%);
+  box-shadow:inset 0 0 8px 2px #02161cc9,inset 0 0 28px #071d2482;
+}
+#easy-crt .sweep { mix-blend-mode:screen; }
+#easy-crt .desktop {
+  position:relative;isolation:isolate;min-height:0;display:grid;align-items:center;
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+  padding:clamp(12px,5vh,66px) clamp(14px,7vw,110px);
+}
+#easy-crt .wallpaper { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:62% 52%; image-rendering:pixelated; }
+#easy-crt .desktop::before { position:absolute; inset:0; z-index:-1; content:""; pointer-events:none; background:radial-gradient(ellipse at 59% 40%,transparent 42%,#071e2770 100%); }
+#easy-crt .raster {opacity:.62}
+#easy-crt button {border-radius:0;padding:4px 10px;border:1px solid #4e625e;background:#d8dfd5;box-shadow:inset 1px 1px #fff,inset -1px -1px #87938b;cursor:pointer}
+#easy-crt button:hover {filter:brightness(1.06)}
+#easy-crt button:active {box-shadow:inset 2px 2px #687c75}
+#easy-crt button:disabled {opacity:.6;cursor:default}
+#easy-crt .launch {position:absolute;left:6%;top:12%;display:grid;justify-items:center;gap:8px;background:transparent;color:white;border:none;box-shadow:none;text-shadow:1px 1px #0d272d}
+#easy-crt .browser {position:relative;background:#ccd4ca;padding:4px;border:2px outset #e4ecdf;box-shadow:6px 7px #0a292f66;width:100%;max-width:960px;height:min(680px,100%);margin:auto;min-width:0;min-height:0;display:flex;flex-direction:column}
+#easy-crt .browser > :not(.page) {flex-shrink:0}
+#easy-crt .desktop.large {padding:clamp(6px,1.5vmin,18px) clamp(8px,2.5vmin,26px)}
+#easy-crt .large .browser {max-width:none;height:100%;box-shadow:3px 4px #0a292f66}
+#easy-crt header,#easy-crt nav,#easy-crt .heading,#easy-crt form,#easy-crt footer,#easy-crt .bar {display:flex;gap:9px;align-items:center}
+#easy-crt header {color:#fffbe8;background:linear-gradient(90deg,#173958,#396582 75%,#628c97);padding:4px 5px 4px 9px;font-weight:bold;font-size:14px}
+#easy-crt .globe {width:17px;height:17px;border:1px solid #e1f4cf;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 4px,#b8e6d3 4px 5px),linear-gradient(#53acaf 47%,white 48% 52%,#439697 53%)}
+#easy-crt .tools {margin-left:auto;display:flex;gap:3px}
+#easy-crt .tools button {font:bold 18px/1 monospace;color:#182b2c;padding:0;width:28px;height:26px}
+#easy-crt nav {padding:6px 2px;font-size:13px}
+#easy-crt nav button:first-child {font:bold 22px/1 monospace;padding:3px 8px}
+#easy-crt .url {background:#fafbf2;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 8px;border:2px inset #e3e7de;font:13px monospace}
+#easy-crt .page {flex:1;background:#f5f4e9;border:2px inset #e0e6de;padding:18px 22px;min-height:0;overflow:auto;overscroll-behavior:contain}
+#easy-crt .heading {gap:13px;margin-bottom:15px}
+#easy-crt .heading>div {min-width:0}
+#easy-crt h1 {font:bold 25px/1.2 Georgia,serif;letter-spacing:-.6px;margin:0;color:#184e48}
+#easy-crt .filename {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#415e56;font-size:13px;margin-top:4px}
+#easy-crt .book {font:bold 26px/38px Georgia;text-align:center;display:block;width:34px;flex:none;height:40px;background:#23705c;color:#fffde6;border:1px solid #114536;box-shadow:3px -2px #f7f9df,5px -3px #27564a,5px 2px #81988d}
+#easy-crt .response {margin:16px 0 12px;min-height:68px}
+#easy-crt strong {color:#176253}
+#easy-crt .answer {margin-top:5px;max-height:min(330px,55vh);overflow:auto;line-height:1.7;overflow-wrap:anywhere}
+#easy-crt .large .answer {max-height:62vh}
+#easy-crt .answer > :first-child {margin-top:0}
+#easy-crt .answer > :last-child {margin-bottom:0}
+#easy-crt .answer h1,#easy-crt .answer h2,#easy-crt .answer h3,#easy-crt .answer h4,#easy-crt .answer h5,#easy-crt .answer h6 {margin:12px 0 6px;color:#184e48;line-height:1.3}
+#easy-crt .answer h1 {font-size:1.4em}
+#easy-crt .answer h2 {font-size:1.25em}
+#easy-crt .answer h3 {font-size:1.1em}
+#easy-crt .answer p,#easy-crt .answer ul,#easy-crt .answer ol,#easy-crt .answer blockquote {margin:7px 0}
+#easy-crt .answer ul,#easy-crt .answer ol {padding-inline-start:24px}
+#easy-crt .answer blockquote {border-inline-start:3px solid #809f8c;padding-inline-start:10px;color:#415e56}
+#easy-crt .answer a {color:#154e66;text-decoration:underline}
+#easy-crt .answer code {background:#e0e8dd;padding:2px 4px}
+#easy-crt .answer pre {overflow:auto;background:#e0e8dd;border:1px solid #bac9bb;padding:8px 10px}
+#easy-crt .answer pre code {padding:0}
+#easy-crt .answer table {border-collapse:collapse;background:#fffff9;margin:8px 0}
+#easy-crt .answer th,#easy-crt .answer td {padding:5px 10px;border:1px solid #c0cdc1;white-space:nowrap}
+#easy-crt .answer th {background:#e0e6db;color:#456157}
+#easy-crt .composer {padding:5px 6px 2px}
+#easy-crt textarea {resize:none;flex:1;min-width:0;font:inherit;padding:8px 10px;color:#1b3939;background:#fffffa;border:2px inset #d2d9cd}
+#easy-crt .send {background:#205f55;color:#fffbe5;min-width:82px;align-self:stretch}
+#easy-crt footer {justify-content:space-between;padding:5px 6px 2px;font-size:12px}
+#easy-crt .bar {padding:5px clamp(18px,4vw,68px);background:#bac9bb;border-top:2px solid #eef3d9;justify-content:space-between}
+#easy-crt .bar i {display:inline-block;width:13px;height:13px;background:#27775c;border:1px solid #124638;vertical-align:middle;margin-right:5px}
+#easy-crt time {font:14px monospace;border:2px inset #d0dacc;padding:5px 10px}
+#easy-crt .notice {padding:18px;background:#e3eade}
+@container (max-width:640px) {
+#easy-crt .desktop {padding:14px 9px}
+#easy-crt .page {padding:13px 9px}
+#easy-crt nav span,#easy-crt .globe {display:none}
+#easy-crt header {font-size:12px}
+#easy-crt .tools button {width:25px;height:30px}
+#easy-crt .send {min-width:54px;padding:4px}
+#easy-crt .answer th,#easy-crt .answer td {padding:5px;font-size:12px}
+#easy-crt .bar {padding-inline:8%}
+#easy-crt .heading {gap:10px}
+#easy-crt h1 {font-size:21px}
+}
+@media (max-height:460px) {
+#easy-crt .monitor {padding-bottom:calc(var(--bezel) + 8px)}
+#easy-crt .desktop {padding:5px 12px}
+#easy-crt .heading {margin-bottom:8px}
+#easy-crt .page {padding-block:8px}
+#easy-crt .bar {padding-block:2px}
+}
+</style>
+<script src="vendor/marked-18.4.2.umd.js"></script>
+<script src="vendor/purify-3.5.1.min.js"></script>
+<script>
+(() => {
+  const root = document.getElementById("easy-crt");
+  const canvas = root.querySelector(".wallpaper");
+  const screen = root.querySelector(".screen");
+  const raster = root.querySelector(".raster").getContext("2d");
+  const sweep = root.querySelector(".sweep").getContext("2d");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let width, height, timer, frame;
+
+  // Lines bow toward the nearest edge and flatten at the screen's equator.
+  function scanLine(ctx, y, thickness, color) {
+    const bow = (y / height - 0.5) * Math.min(width * 0.06, height * 0.095);
+    ctx.beginPath();
+    ctx.moveTo(0, y - bow);
+    ctx.quadraticCurveTo(width / 2, y + bow, width, y - bow);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = thickness;
+    ctx.stroke();
+  }
+
+  function fitGlass() {
+    width = screen.clientWidth;
+    height = screen.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    for (const ctx of [raster, sweep]) {
+      ctx.canvas.width = Math.round(width * scale);
+      ctx.canvas.height = Math.round(height * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+    for (let y = -32; y < height + 32; y += 3.5) {
+      scanLine(raster, y, 1, "#03172928");
+      scanLine(raster, y + 1.1, 0.65, "#baffdf10");
+    }
+  }
+  fitGlass();
+  new ResizeObserver(fitGlass).observe(screen);
+
+  function roll() {
+    const direction = Math.random() < 0.65 ? 1 : -1;
+    const duration = 1950 + Math.random() * 900;
+    const startTime = performance.now();
+    function draw(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const y = (direction > 0 ? progress : 1 - progress) * (height + 200) - 100;
+      sweep.clearRect(0, 0, width, height);
+      if (progress >= 1) {
+        timer = setTimeout(roll, 4200 + Math.random() * 7500);
+        return;
+      }
+      // A wide, faint halo and a narrow leading edge leave a phosphor trail.
+      scanLine(sweep, y - direction * 14, 74, "#63edd606");
+      scanLine(sweep, y - direction * 10, 50, "#64efd608");
+      scanLine(sweep, y - direction * 6, 32, "#75ffd90b");
+      scanLine(sweep, y - direction * 3, 16, "#88ffda10");
+      scanLine(sweep, y, 5, "#aaffee1c");
+      scanLine(sweep, y, 1.4, "#cefff572");
+      scanLine(sweep, y - direction * 7, 0.9, "#cefff52a");
+      sweep.setLineDash([21, 7, 42, 135, 9, 3, 38, 92]);
+      sweep.lineDashOffset = -progress * 120;
+      scanLine(sweep, y + direction * 2, 1, "#c8fffe4a");
+      sweep.setLineDash([]);
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  function scheduleSweep() {
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    sweep.clearRect(0, 0, width, height);
+    if (!document.hidden && !reducedMotion.matches) timer = setTimeout(roll, 850);
+  }
+  reducedMotion.addEventListener("change", scheduleSweep);
+  document.addEventListener("visibilitychange", scheduleSweep);
+  scheduleSweep();
+  const paint = canvas.getContext("2d");
+  const sky = paint.createLinearGradient(0, 0, 0, 180);
+  sky.addColorStop(0, "#3a6668");
+  sky.addColorStop(.75, "#a7b8a0");
+  sky.addColorStop(1, "#c3bf95");
+  paint.fillStyle = sky;
+  paint.fillRect(0, 0, 480, 288);
+  function shape(color, points) {
+    paint.fillStyle = color;
+    paint.beginPath();
+    points.forEach(([x, y], index) => index ? paint.lineTo(x, y) : paint.moveTo(x, y));
+    paint.closePath();
+    paint.fill();
+  }
+  paint.fillStyle = "#e9d5a0";
+  paint.beginPath();
+  paint.arc(346, 78, 26, 0, Math.PI * 2);
+  paint.fill();
+  shape("#75958a", [[0,139],[48,119],[80,130],[123,108],[158,120],[198,147],[250,132],[285,140],[330,131],[367,121],[411,130],[480,103],[480,194],[0,196]]);
+  shape("#4f7e77", [[0,135],[50,155],[101,159],[163,150],[205,174],[250,168],[296,154],[356,168],[408,151],[480,143],[480,205],[0,205]]);
+  const sea = paint.createLinearGradient(0, 174, 0, 288);
+  sea.addColorStop(0, "#427871");
+  sea.addColorStop(1, "#183e4b");
+  paint.fillStyle = sea;
+  paint.fillRect(0, 174, 480, 114);
+  let seed = 312;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < 810; i++) {
+    const y = 174 + random() * 114;
+    const shimmer = Math.abs(random() * 60 - 30);
+    const x = i % 4 === 0 ? 346 + (random() - .5) * (30 + (y - 174) * .62) : random() * 480;
+    paint.fillStyle = i % 4 === 0 ? "#d6cd9e38" : i % 3 === 0 ? "#a1cabc35" : "#102e432f";
+    paint.fillRect(Math.floor(x), Math.floor(y), 2 + Math.floor(shimmer * (y - 153) / 130), 1);
+  }
+  shape("#203f48", [[480,181],[449,182],[427,190],[397,197],[382,208],[408,212],[434,225],[480,231]]);
+  shape("#344c4e", [[480,177],[449,180],[426,187],[397,195],[385,203],[410,201],[438,214],[480,220]]);
+  shape("#e2d9af", [[426,153],[429,104],[439,104],[443,151]]);
+  paint.fillStyle = "#8d6b5a"; paint.fillRect(428, 121, 13, 7);
+  paint.fillStyle = "#2d494a"; paint.fillRect(427, 103, 15, 3);
+  shape("#364d4d", [[426,101],[434,94],[443,101]]);
+  paint.fillStyle = "#fde1a0"; paint.fillRect(432, 105, 5, 5);
+  for (let i = 0; i < 5800; i++) {
+    const x = Math.floor(random() * 480);
+    const y = Math.floor(random() * 288);
+    paint.fillStyle = i % 2 ? "#d5e0b621" : "#09292923";
+    paint.fillRect(x, y, 1, 1);
+  }
+  const find = selector => root.querySelector(selector);
+  const browser = find(".browser");
+  const launch = find(".launch");
+  const picker = find("input");
+  const prompt = find("textarea");
+  const answer = find(".answer");
+  const send = find(".send");
+  const status = find(".status");
+  const filename = find(".filename");
+  const sample = filename.textContent;
+  const defaultPrompt = prompt.value;
+  const notice = find(".notice");
+  const form = find("form");
+  const served = location.protocol === "http:" || location.protocol === "https:";
+  let typing;
+  let active;
+  let workbook;
+  let ready = true;
+  let markdown = "";
+  let renderTimer;
+  const markdownPolicy = {
+    RETURN_DOM_FRAGMENT: true,
+    ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "strong", "em", "del", "code",
+      "pre", "blockquote", "ul", "ol", "li", "hr", "a", "table", "thead", "tbody", "tr", "th", "td"],
+    ALLOWED_ATTR: ["href", "title", "start", "align"],
+    ALLOW_DATA_ATTR: false,
+    ALLOWED_URI_REGEXP: /^(?:https?:\/\/|mailto:|#)/i
+  };
+
+  function flushAnswer() {
+    if (renderTimer === undefined) return;
+    clearTimeout(renderTimer);
+    renderTimer = undefined;
+    const previousTop = answer.scrollTop;
+    const previousLeft = answer.scrollLeft;
+    const atEnd = answer.scrollHeight - previousTop - answer.clientHeight < 4;
+    if (globalThis.marked && globalThis.DOMPurify?.isSupported) {
+      const html = marked.parse(markdown, {gfm: true, breaks: true});
+      answer.replaceChildren(DOMPurify.sanitize(html, markdownPolicy));
+    } else {
+      answer.textContent = markdown;
+    }
+    answer.scrollTop = atEnd ? answer.scrollHeight : previousTop;
+    answer.scrollLeft = previousLeft;
+  }
+
+  function renderAnswer(text, append = false) {
+    markdown = append ? markdown + text : text;
+    renderTimer ??= setTimeout(flushAnswer, 60);
+  }
+
+  function resetAnswer(text = "") {
+    clearTimeout(renderTimer);
+    renderTimer = undefined;
+    markdown = "";
+    answer.textContent = text;
+  }
+
+  function stop(message) {
+    clearInterval(typing);
+    typing = null;
+    active?.abort();
+    active = null;
+    flushAnswer();
+    send.textContent = "发送 ↵";
+    status.textContent = message;
+  }
+
+  function showSample() {
+    stop("示例已载入");
+    workbook = null;
+    ready = true;
+    send.disabled = false;
+    filename.textContent = sample;
+    filename.title = sample;
+    find(".mode").textContent = "示例问答";
+    notice.hidden = true;
+    prompt.value = defaultPrompt;
+    resetAnswer("试试问我哪个月销售额最高，或第一季度一共卖了多少钱。");
+  }
+
+  async function request(url, options) {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      throw new Error(problem.error || "请求失败（HTTP " + response.status + "）");
+    }
+    return response;
+  }
+
+  function showNotice(message) {
+    notice.textContent = message;
+    notice.hidden = !message;
+  }
+
+  async function selectFile(file) {
+    stop("正在上传并解析工作簿…");
+    workbook = null;
+    ready = false;
+    send.disabled = true;
+    filename.textContent = file.name;
+    filename.title = file.name;
+    find(".mode").textContent = "模型问答";
+    showNotice("");
+    prompt.value = "";
+    resetAnswer();
+    if (!served) {
+      showNotice("请从 Chat2ExcelEasy 服务地址打开页面后上传文件。");
+      stop("当前为离线预览");
+      return;
+    }
+
+    const controller = new AbortController();
+    active = controller;
+    try {
+      const query = new URLSearchParams({fileName: file.name});
+      const response = await request("/api/uploadFile?" + query, {
+        method: "POST", headers: {"Content-Type": "application/octet-stream"},
+        body: file, signal: controller.signal
+      });
+      const {fileId, worksheets} = await response.json();
+      if (controller.signal.aborted) return;
+      const worksheet = worksheets.find(item => item.rowCount > 0);
+      if (!worksheet) {
+        showNotice("这个工作簿没有可分析的数据。");
+        return stop("工作簿为空");
+      }
+      workbook = {fileId, worksheet: worksheet.name};
+      ready = true;
+      send.disabled = false;
+      stop("工作簿已载入");
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      showNotice(error.message);
+      stop("上传失败");
+    }
+  }
+  showSample();
+  if (served) find(".url").textContent = location.origin + location.pathname;
+  picker.onchange = () => {
+    const file = picker.files[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".xlsx") || !file.size) {
+      status.textContent = "请选择非空 .xlsx 文件";
+    } else if (file.size > 8 * 1024 * 1024) {
+      status.textContent = "文件不能超过 8 MiB";
+    } else selectFile(file);
+    picker.value = "";
+  };
+  function openBrowser(open) {
+    browser.hidden = !open;
+    launch.hidden = open;
+    if (!open) launch.focus();
+  }
+  openBrowser(true);
+  launch.onclick = () => openBrowser(true);
+  root.addEventListener("click", event => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    switch (button.dataset.action) {
+      case "home": showSample(); break;
+      case "pick": picker.click(); break;
+      case "close":
+        if (typing || (active && ready)) stop("已停止");
+        openBrowser(false);
+        break;
+      case "hide": openBrowser(false); break;
+      case "open": openBrowser(true); break;
+      case "size":
+        const large = find(".desktop").classList.toggle("large");
+        button.textContent = large ? "❐" : "□";
+        button.setAttribute("aria-label", large ? "还原" : "最大化");
+        button.setAttribute("aria-pressed", String(large));
+    }
+  });
+  function reply(question) {
+    if (/文具/.test(question)) return "文具销售额合计 8,900 元，其中三月最高，为 3,400 元。";
+    if (/图书/.test(question)) return "图书销售额合计 29,200 元，其中三月最高，为 11,600 元。";
+    if (/平均/.test(question)) return "第一季度月均销售额为 12,700 元，即 38,100 ÷ 3。";
+    if (/最低|最少/.test(question)) return "一月销售额最低，为 10,800 元，比二月少 1,500 元。";
+    if (/最高|最多/.test(question)) return "**三月销售额最高，为 15,000 元。**\n\n- 图书：11,600 元\n- 文具：3,400 元\n- 比二月多：2,700 元";
+    if (/合计|总|共|季度|汇总/.test(question)) return "第一季度合计销售 38,100 元，其中图书 29,200 元，文具 8,900 元。";
+    return "示例支持查询月销售额最高值、最低值、平均值和季度合计。请换一个问题试试。";
+  }
+
+  async function askModel(question) {
+    const controller = new AbortController();
+    active = controller;
+    resetAnswer();
+    status.textContent = "正在等待模型回答…";
+    send.textContent = "停止 ■";
+    try {
+      const response = await request("/api/sendMessage", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({...workbook, question}),
+        signal: controller.signal
+      });
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let pending = "";
+      let complete = false;
+      try {
+        for (;;) {
+          const {value, done} = await reader.read();
+          if (controller.signal.aborted || done) break;
+          pending += decoder.decode(value, {stream: true});
+          let boundary;
+          while ((boundary = pending.indexOf("\n\n")) >= 0) {
+            const event = pending.slice(0, boundary).split("\n");
+            pending = pending.slice(boundary + 2);
+            const type = event.find(line => line.startsWith("event: "))?.slice(7);
+            if (!type) continue;
+            const payload = JSON.parse(event.find(line => line.startsWith("data: ")).slice(6));
+            if (type === "delta") {
+              renderAnswer(payload.text, true);
+              status.textContent = "正在接收回答…";
+            } else if (type === "error") {
+              throw new Error(payload.error);
+            } else if (type === "done") {
+              complete = true;
+            }
+          }
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      if (controller.signal.aborted) return;
+      if (!complete) throw new Error("回答中断，可以重新发送问题。");
+      stop("回答完成");
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      if (!markdown) resetAnswer(error.message);
+      stop(error.message);
+    }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!ready) return;
+    if (typing || active) return stop("已停止");
+    const question = prompt.value.trim();
+    if (!question) {
+      status.textContent = "请先输入问题";
+      prompt.focus();
+      return;
+    }
+    if (workbook) {
+      askModel(question);
+      return;
+    }
+    const result = reply(question);
+    resetAnswer();
+    if (reducedMotion.matches) {
+      renderAnswer(result);
+      return stop("回答完成");
+    }
+    status.textContent = "正在模拟输出…";
+    send.textContent = "停止 ■";
+    let offset = 0;
+    typing = setInterval(() => {
+      renderAnswer(result.slice(0, ++offset));
+      if (offset >= result.length) stop("回答完成");
+    }, 48);
+  };
+  prompt.onkeydown = event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (ready && !typing && !active) form.requestSubmit();
+    }
+  };
+  function clock() {
+    find("time").textContent = new Date().toTimeString().slice(0,5);
+  }
+  clock();
+  setInterval(clock, 15000);
+})();
+</script>
+
+</body></html>
