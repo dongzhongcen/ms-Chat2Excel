@@ -1,5 +1,7 @@
 # Chat2ExcelEasy
 
+[在线预览 Chat2ExcelEasy](https://chat2excel-easy-wr92.onrender.com/)
+
 在浏览器上传 `.xlsx` 后即可提问。文件区只显示文件名，默认分析第一张有数据的工作表。C++ 服务通过 OpenAI 兼容的 Chat Completions 接口调用模型，再用 SSE 把 Markdown 回答逐段送回页面。
 
 ## 从源码运行
