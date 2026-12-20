@@ -308,7 +308,7 @@ void sendMessage(const httplib::Request& request, httplib::Response& response,
 void run()
 {
     const auto host = env("CHAT2EXCEL_HOST", "127.0.0.1");
-    const auto portText = env("CHAT2EXCEL_PORT", "8080");
+    const auto portText = env("CHAT2EXCEL_PORT", env("PORT", "8080"));
     std::size_t consumed = 0;
     const auto port = std::stoi(portText, &consumed);
     if (consumed != portText.size() || port < 1 || port > 65535) {

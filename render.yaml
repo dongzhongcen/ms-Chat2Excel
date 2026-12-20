@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chat2excel-easy
+    runtime: docker
+    plan: free
+    rootDir: chat2ExcelEasy
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: CHAT2EXCEL_MODEL_URL
+        sync: false
+      - key: CHAT2EXCEL_MODEL
+        sync: false
+      - key: CHAT2EXCEL_API_KEY
+        sync: false
